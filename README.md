@@ -5,6 +5,20 @@ subject-grouped validation. A historical R2 does not survive grouped splits,
 and neural features do not beat baselines. The serving layer is load-tested
 separately (589 tests, p95 110ms, 34,177 requests, zero failures). The result is negative and I report it that way.
 
+## Contents
+
+- [Results](#results)
+- [Data and cohort](#data-and-cohort)
+- [Methods](#methods)
+- [Running it](#running-it)
+- [Serving layer (synthetic-only, by contract)](#serving-layer-synthetic-only-by-contract)
+- [Tests](#tests)
+- [Repository structure](#repository-structure)
+- [Responsible use](#responsible-use)
+- [Known limitations](#known-limitations)
+- [Next (cohort-and-design work, not tuning)](#next-cohort-and-design-work-not-tuning)
+- [Data citation and license](#data-citation-and-license)
+
 
 **CURVE** -- The Center for Undergraduate Research in Viterbi Engineering ·
 **ICON** -- Informatics and Computing in Neuroscience Lab, USC ·
