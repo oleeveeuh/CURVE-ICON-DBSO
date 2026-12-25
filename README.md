@@ -1,5 +1,12 @@
 # CURVE-ICON-DBSO
 
+**Abstract.** I audit intraoperative ECoG prediction of DBS outcomes under
+subject-grouped validation. A historical R2 does not survive grouped splits,
+and neural features do not beat baselines. The serving layer is load-tested
+separately (589 tests, p95 110ms, 34,177 requests, zero failures). Negative
+result, reported as such.
+
+
 **CURVE** — The Center for Undergraduate Research in Viterbi Engineering ·
 **ICON** — Informatics and Computing in Neuroscience Lab, USC ·
 **DBSO** — Deep Brain Stimulation Outcome (prediction)
