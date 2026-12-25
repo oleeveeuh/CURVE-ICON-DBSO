@@ -6,16 +6,16 @@ and neural features do not beat baselines. The serving layer is load-tested
 separately (589 tests, p95 110ms, 34,177 requests, zero failures). The result is negative and I report it that way.
 
 
-**CURVE** — The Center for Undergraduate Research in Viterbi Engineering ·
-**ICON** — Informatics and Computing in Neuroscience Lab, USC ·
-**DBSO** — Deep Brain Stimulation Outcome (prediction)
+**CURVE** -- The Center for Undergraduate Research in Viterbi Engineering ·
+**ICON** -- Informatics and Computing in Neuroscience Lab, USC ·
+**DBSO** -- Deep Brain Stimulation Outcome (prediction)
 
 Exploratory, subject-grouped machine-learning analyses on intraoperative ECoG
-and clinical measures — prespecified targets, naive baselines, and predeclared
+and clinical measures -- prespecified targets, naive baselines, and predeclared
 promotion rules, reporting nulls as results. No valid DBS-outcome performance
 estimate exists; nothing here is for clinical use.
 
-> ### note: exploratory research prototype — not for clinical use
+> ### note: exploratory research prototype -- not for clinical use
 > Retrospective, single-center research with two small cohorts. No valid **DBS-outcome**
 > performance estimate exists: the historical n = 8 result was invalidated by a
 > prediction-alignment bug plus data leakage. A separate n = 31 real-data analysis of
@@ -27,7 +27,7 @@ estimate exists; nothing here is for clinical use.
 > conducted for, or represented as affiliated with any former lab or
 > institution (the acronyms above are historical naming only), and nothing
 > here implies endorsement by them. The owner is solely responsible for
-> ensuring that any data and resources used are lawful and appropriate —
+> ensuring that any data and resources used are lawful and appropriate --
 > see [docs/approvals.md](docs/approvals.md) for the non-blocking notices.
 
 [![CI](https://github.com/oleeveeuh/CURVE-ICON-DBSO/actions/workflows/ci.yml/badge.svg)](https://github.com/oleeveeuh/CURVE-ICON-DBSO/actions/workflows/ci.yml)
@@ -36,10 +36,10 @@ estimate exists; nothing here is for clinical use.
 
 | Study | Cohort | Design | Result | Report |
 |---|---|---|---|---|
-| DBS outcome | 8 subjects / 9 recordings | prespecified 7-feature schema, subject-grouped CV | **paused — no valid estimate exists**; the historical R² 0.713 / 0.845 were artifacts of a fold-order alignment bug + leakage and are retracted (figures archived under [`figures/archive/`](figures/archive/README.md)) | [methodology](docs/methodology.md) |
-| Kinematic screen | 31 subjects / 31 recordings | 5-fold subject-grouped CV, 3 fixed models vs mean/median baselines | **null** — best candidate (gradient boosting) 0.523 MAE [0.393, 0.664] vs the median-baseline rule 0.484; corrected permutation null: best raw p = .064 → Holm .642 | [results_kinematic_real.md](docs/results_kinematic_real.md) |
-| Three-arm follow-on | 31 subjects; 29 recordings with usable MOVE windows; 38,078 causal windows | frozen contract v1.0.0 → corrective v1.0.1; nested subject-grouped CV; predeclared promotion rule | **global null** — zero promotions in seven blocks; ten-test Holm minimum adjusted p = 1.0; movement transfer NOT successful in code (decoder MAE 0.721 vs persistence 0.282, 2.6×) | [results_followon_real.md](docs/results_followon_real.md) |
-| Adaptive transfer v2 | 31 recordings | frozen contract 2.1.0; 4 primary endpoints, one Holm family; definitive-run gate | **global null rejected — 3 of 4 endpoints SUCCESS**, but delta-MAE vs the kinematic AR baseline = .000 (Holm 1.0): the calibrated forecast is autoregressive history; neural features added no measurable error reduction. Event-level claims negative; all ablations Holm 1.0 | [results_adaptive_transfer_real.md](docs/results_adaptive_transfer_real.md) |
+| DBS outcome | 8 subjects / 9 recordings | prespecified 7-feature schema, subject-grouped CV | **paused -- no valid estimate exists**; the historical R² 0.713 / 0.845 were artifacts of a fold-order alignment bug + leakage and are retracted (figures archived under [`figures/archive/`](figures/archive/README.md)) | [methodology](docs/methodology.md) |
+| Kinematic screen | 31 subjects / 31 recordings | 5-fold subject-grouped CV, 3 fixed models vs mean/median baselines | **null** -- best candidate (gradient boosting) 0.523 MAE [0.393, 0.664] vs the median-baseline rule 0.484; corrected permutation null: best raw p = .064 → Holm .642 | [results_kinematic_real.md](docs/results_kinematic_real.md) |
+| Three-arm follow-on | 31 subjects; 29 recordings with usable MOVE windows; 38,078 causal windows | frozen contract v1.0.0 → corrective v1.0.1; nested subject-grouped CV; predeclared promotion rule | **global null** -- zero promotions in seven blocks; ten-test Holm minimum adjusted p = 1.0; movement transfer NOT successful in code (decoder MAE 0.721 vs persistence 0.282, 2.6×) | [results_followon_real.md](docs/results_followon_real.md) |
+| Adaptive transfer v2 | 31 recordings | frozen contract 2.1.0; 4 primary endpoints, one Holm family; definitive-run gate | **global null rejected -- 3 of 4 endpoints SUCCESS**, but delta-MAE vs the kinematic AR baseline = .000 (Holm 1.0): the calibrated forecast is autoregressive history; neural features added no measurable error reduction. Event-level claims negative; all ablations Holm 1.0 | [results_adaptive_transfer_real.md](docs/results_adaptive_transfer_real.md) |
 
 Correction of record: predictions in the historical pipeline were written in
 fold order and later paired with subjects in original row order; the defect was
@@ -64,17 +64,17 @@ on deterministic synthetic data
 ([`figures/synthetic_oof_verification.png`](figures/synthetic_oof_verification.png);
 committed metrics in
 [`docs/synthetic_demo_metrics.csv`](docs/synthetic_demo_metrics.csv); regenerate
-via the quick start below — seeded, byte-identical across runs):
+via the quick start below -- seeded, byte-identical across runs):
 
 | Model (LOSO, synthetic cohort) | MAE | RMSE | R² | Pearson r |
 |---|---|---|---|---|
-| Mean baseline | 5.29 | 6.37 | −0.256 | — |
-| Median baseline | 5.37 | 6.33 | −0.242 | — |
+| Mean baseline | 5.29 | 6.37 | −0.256 | -- |
+| Median baseline | 5.37 | 6.33 | −0.242 | -- |
 | Linear Regression | 3.42 | 5.34 | 0.116 | 0.813 |
 | Random Forest | 4.37 | 4.92 | 0.249 | 0.556 |
 | Gradient Boosting | 4.49 | 4.72 | 0.310 | 0.561 |
 
-*Synthetic data with a planted linear signal — these numbers demonstrate that
+*Synthetic data with a planted linear signal -- these numbers demonstrate that
 the evaluation is correctly aligned and leakage-controlled; they say nothing
 about real DBS outcomes.* All three models beat both baselines by construction
 (the generator plants a learnable signal).
@@ -83,16 +83,16 @@ about real DBS outcomes.* All three models beat both baselines by construction
 
 | Item | Value |
 |---|---|
-| Source | USC DABI (Data Archive for the BRAIN Initiative) — processed locally under the owner's independent distributor authorization; **data not included in this repository** (see [docs/data_access.md](docs/data_access.md)) |
+| Source | USC DABI (Data Archive for the BRAIN Initiative) -- processed locally under the owner's independent distributor authorization; **data not included in this repository** (see [docs/data_access.md](docs/data_access.md)) |
 | Modalities | UPDRS assessments (pre/post) · intracranial ECoG + recording metadata · cortical thickness (MRI) · HFO features · sensor-glove kinematics |
-| Historical DBS-outcome cohort | **8 unique subjects, 9 recordings** — unverified against source data (tracked artifacts only) |
+| Historical DBS-outcome cohort | **8 unique subjects, 9 recordings** -- unverified against source data (tracked artifacts only) |
 | Kinematic / follow-on cohort | **31 subjects / 31 recordings** (from 32 local folders; 1 excluded); 29 recordings yielded usable MOVE windows |
 | Privacy | No participant data, subject identifiers, raw signals, or per-subject outputs are committed; `data/`, `outputs/`, `*.csv`, `*.mat` are gitignored |
 
 ![Cohort and modality flow](figures/cohort_modality_flow.png)
 
 Two questions, kept strictly separate: the paused DBS-outcome question above,
-and the active neural–motor question — ECoG features vs *concurrent
+and the active neural–motor question -- ECoG features vs *concurrent
 finger-tapping behavior* (motor state during the session, explicitly not
 treatment response).
 
@@ -101,28 +101,28 @@ treatment response).
 Per ECoG channel ([`src/curve_icon_dbso/hfo.py`](src/curve_icon_dbso/hfo.py)):
 4th-order zero-phase Butterworth band-pass (default **80–500 Hz**), validated
 below Nyquist; Welch PSD → band power and peak frequency; per-channel QC status
-+ failure reason — failures are never zero-filled. Per subject
++ failure reason -- failures are never zero-filled. Per subject
 ([`features.py`](src/curve_icon_dbso/features.py)): a **prespecified set of 7
-features** — fixed a priori, no data-driven selection. **Not implemented,
+features** -- fixed a priori, no data-driven selection. **Not implemented,
 therefore not claimed:** phase-amplitude coupling, artifact rejection, SNR,
 stability metrics, spatial summaries. (The historical "18 neural biomarkers" /
-"108 features" were unsupported — artifacts show 32 engineered columns, 2
+"108 features" were unsupported -- artifacts show 32 engineered columns, 2
 HFO-derived.)
 
 Validation design (corrected):
 
-1. **Subjects are the evaluation units**: leave-one-subject-out CV — every fold
+1. **Subjects are the evaluation units**: leave-one-subject-out CV -- every fold
    holds out *all* recordings of one subject.
 2. **Fold-local preprocessing**: median imputation + standardization inside an
    sklearn `Pipeline`, fit on each training fold only.
 3. **Baselines**: `DummyRegressor` mean and median through the identical
    procedure; a model is not called useful unless it beats both.
-4. **Aligned out-of-fold predictions**: `oof[test_idx] = pipe.predict(X_test)` —
+4. **Aligned out-of-fold predictions**: `oof[test_idx] = pipe.predict(X_test)` --
    regression-tested with nonsequential fold indices.
 5. **Metrics**: MAE, RMSE, R², Pearson r + per-subject OOF predictions.
 6. **Uncertainty**: subject-cluster bootstrap CIs (2,000 resamples, fixed seed)
    and label-permutation nulls through the complete CV workflow (protocol floor
-   200 permutations; the reporting minimum is 1,000 — pinned in
+   200 permutations; the reporting minimum is 1,000 -- pinned in
    [`curve_icon_dbso.protocol`](src/curve_icon_dbso/protocol.py)). Descriptive
    at pilot n, never confirmatory.
 7. **No tuning**: hyperparameters fixed and documented.
@@ -140,7 +140,7 @@ git clone https://github.com/oleeveeuh/CURVE-ICON-DBSO.git
 cd CURVE-ICON-DBSO
 
 # locked environment (uv; reproducible per uv.lock; `.python-version` pins
-# Python 3.11 — the same interpreter CI matrix and the Dockerfile use).
+# Python 3.11 -- the same interpreter CI matrix and the Dockerfile use).
 # These four extras cover the entire offline test suite plus the demo and
 # service (the fifth, `cloud`, is only needed for the Locust load test in
 # docs/runbook.md §8c):
@@ -150,7 +150,7 @@ uv sync --locked --extra dev --extra api --extra tracking --extra analysis \
 # python3.11 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev,api,tracking,analysis]"
 
 # deterministic synthetic end-to-end run (~seconds; adds bootstrap CIs and a
-# label-permutation null — raise --permutations past the SCI-009 floor of 200;
+# label-permutation null -- raise --permutations past the SCI-009 floor of 200;
 # reporting p-values requires the protocol's 1,000 reporting minimum, pinned
 # in curve_icon_dbso.protocol and tests/test_protocol_contract.py)
 curve-icon-demo --output-dir outputs/synthetic_demo
@@ -186,7 +186,7 @@ python scripts/evaluate_real_kinematics.py \
 ## Serving layer (synthetic-only, by contract)
 
 A strictly validated FastAPI service serves a **synthetic-trained**
-demonstration model — an engineering artifact, not a clinical or scientific
+demonstration model -- an engineering artifact, not a clinical or scientific
 result ([docs/api.md](docs/api.md)). One versioned 7-feature schema shared by
 training, API, and manifest; hash-verified artifact loading that fails
 readiness on any mismatch; batches of 1–256 rows with order-preserving
@@ -235,7 +235,7 @@ The deployment path
 (no long-lived keys) and targets the Terraform stack in [infra/](infra/):
 CloudFront → ALB (locked to CloudFront) → ECS Fargate, scale-to-zero by
 default. **Deployment status:** deployed once, verified end to end,
-exercised, then **destroyed** — the environment is ephemeral by design.
+exercised, then **destroyed** -- the environment is ephemeral by design.
 Measured 2026-11-15 ([docs/deployment_report.md](docs/deployment_report.md)):
 
 | Area | Measured result |
@@ -243,7 +243,7 @@ Measured 2026-11-15 ([docs/deployment_report.md](docs/deployment_report.md)):
 | Load test (1→50 users over 5 min, 50 sustained 10 min; synthetic payloads only) | 34,177 requests, **0 failures**, **p95 110 ms** (median 88), max 350 ms, **zero restarts**, memory flat ≈ 24 % |
 | Container | image **189.5 MB** (ECR-measured), cold start **0.85 s median** |
 | Failure → rollback exercise | failing image unhealthy in ~40 s → alarm fired → circuit breaker rolled back in ~70 s with **zero dropped requests** |
-| Drift demonstration | clean sample max PSI **0.005**; shifted sample max PSI **12.6** (all 7 features) — 0.2 is an *educational* threshold, not validated clinical monitoring |
+| Drift demonstration | clean sample max PSI **0.005**; shifted sample max PSI **12.6** (all 7 features) -- 0.2 is an *educational* threshold, not validated clinical monitoring |
 | Observability | 4 alarms → SNS topic, 2 low-cardinality log metric filters, dashboard; application logs metadata-only, enforced by tests |
 | Cost | ≈ $0.84/day with a task running; ≈ $0.54/day scaled to zero; **≈ $0 now** after teardown |
 
@@ -251,7 +251,7 @@ Honesty notes that travel with the numbers: the load-test ramp tops out at
 ~38 measured req/s, so the 50 req/s acceptance target was **not reached** and
 the p95 is valid at the measured load only; alarm→SNS delivery plumbing was
 verified by forcing alarm states, but human-visible **email** delivery was
-never confirmed; deployment was validated through **local Terraform applies** —
+never confirmed; deployment was validated through **local Terraform applies** --
 this account's managed SCP denies `iam:CreateOpenIDConnectProvider`, so the
 keyless GitHub → AWS deploy path cannot run here and remains explicitly
 **unverified** (`enable_github_oidc = false`; the workflow ships for standard
@@ -261,7 +261,7 @@ step-by-step runbook: [docs/deployment_report.md](docs/deployment_report.md),
 
 A local Kubernetes rendering on `kind`
 ([docs/kubernetes.md](docs/kubernetes.md) + [deploy/](deploy/)) measured p95
-19 ms vs ECS's 110 ms — a shorter network path, not a better service; no
+19 ms vs ECS's 110 ms -- a shorter network path, not a better service; no
 measured problem for Kubernetes to solve. No EKS or cloud Kubernetes exists.
 
 ## Tests
@@ -305,16 +305,16 @@ docs/                  data access, methodology, limitations, compliance notices
                        decisions/, vulnerability exceptions, results reports,
                        protocols
 figures/               verified figures (+ archive/ of invalid historical figures)
-legacy/                archived original scripts, known-buggy, superseded — do not run
+legacy/                archived original scripts, known-buggy, superseded -- do not run
 ```
 
-Documentation by goal: system & decisions —
+Documentation by goal: system & decisions --
 [architecture](docs/architecture.md),
-[decision records](docs/decisions/README.md); science —
+[decision records](docs/decisions/README.md); science --
 [methodology](docs/methodology.md), [limitations](docs/limitations.md), the
-three results reports above; serving — [api.md](docs/api.md); deployment —
+three results reports above; serving -- [api.md](docs/api.md); deployment --
 [deployment report](docs/deployment_report.md) +
-[runbook](docs/runbook.md); privacy —
+[runbook](docs/runbook.md); privacy --
 [data_access.md](docs/data_access.md). Historical plans/prompts
 ([docs/mlops_extension_plan.md](docs/mlops_extension_plan.md) and
 implementation-prompt files) are provenance, not current-status summaries.
@@ -335,7 +335,7 @@ requiring complete multi-modal data; REST/MOVE, anesthesia, and medication
 confounds unmodeled; uncalibrated glove measurements; limited movement
 duration; version-dependent numerical determinism; percentile bootstrap
 intervals that under-cover at this n. Any "top feature" ranking at these n is
-noise — the pipeline refuses to rank features. Details:
+noise -- the pipeline refuses to rank features. Details:
 [docs/limitations.md](docs/limitations.md).
 
 ## Next (cohort-and-design work, not tuning)
@@ -345,7 +345,7 @@ noise — the pipeline refuses to rank features. Details:
 2. Grow the MOVE cohort to order 10² subjects with longer movement segments;
    the observed subject-level effect near r = .1 would need roughly 800
    subjects for conventional 80 %-power (an illustrative scale marker, not a
-   minimum — size replications on the paired MAE difference vs persistence).
+   minimum -- size replications on the paired MAE difference vs persistence).
    New data collection or institutional involvement would be a scope change
    ([docs/approvals.md](docs/approvals.md)).
 3. Replace band-power summaries with validated, artifact-controlled HFO
@@ -355,7 +355,7 @@ noise — the pipeline refuses to rank features. Details:
 ## Data citation and license
 
 - **Data:** the pilot dataset (USC DABI) is used locally under the
-  owner's independent authorization — analysis and publication of
+  owner's independent authorization -- analysis and publication of
   research findings are authorized; the data itself is not
   redistributable. Its citation facts (collection title/accession, DOI,
   access date, required attribution) are recorded in the register
