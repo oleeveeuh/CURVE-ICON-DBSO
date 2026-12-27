@@ -16,7 +16,7 @@ separately (589 tests, p95 110ms, 34,177 requests, zero failures). The result is
 - [Repository structure](#repository-structure)
 - [Responsible use](#responsible-use)
 - [Known limitations](#known-limitations)
-- [Next (cohort-and-design work, not tuning)](#next-cohort-and-design-work-not-tuning)
+- [Next (cohort-and-design work)](#next-cohort-and-design-work)
 - [Data citation and license](#data-citation-and-license)
 
 
@@ -200,8 +200,7 @@ python scripts/evaluate_real_kinematics.py \
 ## Serving layer (synthetic-only, by contract)
 
 A strictly validated FastAPI service serves a **synthetic-trained**
-demonstration model -- an engineering artifact, not a clinical or scientific
-result ([docs/api.md](docs/api.md)). One versioned 7-feature schema shared by
+demonstration model -- an engineering artifact. It is a demonstration model trained on synthetic data ([docs/api.md](docs/api.md)). One versioned 7-feature schema shared by
 training, API, and manifest; hash-verified artifact loading that fails
 readiness on any mismatch; batches of 1–256 rows with order-preserving
 predictions; payloads, predictions, and feature values never logged (enforced
@@ -257,7 +256,7 @@ Measured 2026-11-15 ([docs/deployment_report.md](docs/deployment_report.md)):
 | Load test (1→50 users over 5 min, 50 sustained 10 min; synthetic payloads only) | 34,177 requests, **0 failures**, **p95 110 ms** (median 88), max 350 ms, **zero restarts**, memory flat ≈ 24 % |
 | Container | image **189.5 MB** (ECR-measured), cold start **0.85 s median** |
 | Failure → rollback exercise | failing image unhealthy in ~40 s → alarm fired → circuit breaker rolled back in ~70 s with **zero dropped requests** |
-| Drift demonstration | clean sample max PSI **0.005**; shifted sample max PSI **12.6** (all 7 features) -- 0.2 is an *educational* threshold, not validated clinical monitoring |
+| Drift demonstration | clean sample max PSI **0.005**; shifted sample max PSI **12.6** (all 7 features) -- 0.2 is an *educational* threshold |
 | Observability | 4 alarms → SNS topic, 2 low-cardinality log metric filters, dashboard; application logs metadata-only, enforced by tests |
 | Cost | ≈ $0.84/day with a task running; ≈ $0.54/day scaled to zero; **≈ $0 now** after teardown |
 
@@ -275,7 +274,7 @@ step-by-step runbook: [docs/deployment_report.md](docs/deployment_report.md),
 
 A local Kubernetes rendering on `kind`
 ([docs/kubernetes.md](docs/kubernetes.md) + [deploy/](deploy/)) measured p95
-19 ms vs ECS's 110 ms -- a shorter network path, not a better service; no
+19 ms vs ECS's 110 ms -- a shorter network path; no
 measured problem for Kubernetes to solve. No EKS or cloud Kubernetes exists.
 
 ## Tests
@@ -331,7 +330,7 @@ three results reports above; serving -- [api.md](docs/api.md); deployment --
 [runbook](docs/runbook.md); privacy --
 [data_access.md](docs/data_access.md). Historical plans/prompts
 ([docs/mlops_extension_plan.md](docs/mlops_extension_plan.md) and
-implementation-prompt files) are provenance, not current-status summaries.
+implementation-prompt files) are provenance.
 
 ## Responsible use
 
@@ -352,14 +351,13 @@ intervals that under-cover at this n. Any "top feature" ranking at these n is
 noise -- the pipeline refuses to rank features. Details:
 [docs/limitations.md](docs/limitations.md).
 
-## Next (cohort-and-design work, not tuning)
+## Next (cohort-and-design work)
 
 1. Replicate on an independent external cohort; pre-register the requirement to
-   beat persistence/block-mean/AR baselines, not merely a zero-correlation null.
+   beat persistence/block-mean/AR baselines.
 2. Grow the MOVE cohort to order 10² subjects with longer movement segments;
    the observed subject-level effect near r = .1 would need roughly 800
-   subjects for conventional 80 %-power (an illustrative scale marker, not a
-   minimum -- size replications on the paired MAE difference vs persistence).
+   subjects for conventional 80 %-power (an illustrative scale marker -- size replications on the paired MAE difference vs persistence).
    New data collection or institutional involvement would be a scope change
    ([docs/approvals.md](docs/approvals.md)).
 3. Replace band-power summaries with validated, artifact-controlled HFO
